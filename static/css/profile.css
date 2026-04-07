@@ -2,14 +2,43 @@
 body.profile-page-bg {
     background-image: url('/static/images/coplog.png');
     background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     font-family: Arial, sans-serif;
     padding: 50px 20px;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Edit Profile Button: bottom-left fixed */
+#edit-profile-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    padding: 12px 25px;
+    background-color: #16a085;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    z-index: 1000;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+#edit-profile-btn:hover {
+    background-color: #138d75;
+    transform: scale(1.05);
 }
 
 /* Profile page layout */
 .profile-page {
     max-width: 1200px;
     margin: 0 auto;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 15px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 30px;
@@ -23,13 +52,12 @@ body.profile-page-bg {
 }
 
 /* Individual containers */
-.profile-container {
-    background: rgba(0,0,0,0.7);
-    backdrop-filter: blur(15px);
-    border-radius: 20px;
-    color: white;
+.profile-container, .readiness-container {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    color: #34495e;
     padding: 25px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
 /* Left & right columns */
@@ -45,20 +73,28 @@ body.profile-page-bg {
 /* Achievements: full width */
 .achievements-container {
     width: 100%;
+    background:rgb(255 255 255 / 85%);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    color: black;
 }
 
 /* Headings */
-.profile-container h2 {
+.profile-container h2,
+.readiness-container h2,
+.achievements-container h2 {
     margin-bottom: 15px;
     font-size: 22px;
-    border-bottom: 1px solid rgba(255,255,255,0.3);
+    color: #2c3e50;
+    border-bottom: 1px solid #e0e0e0;
     padding-bottom: 5px;
 }
 
 /* Placement progress bar */
 .readiness-container .progress-bar {
     width: 100%;
-    background: rgba(255,255,255,0.2);
+    background: #f0f0f0;
     border-radius: 25px;
     height: 25px;
     overflow: hidden;
@@ -67,9 +103,20 @@ body.profile-page-bg {
 
 .readiness-container .progress-bar .progress {
     height: 100%;
-    background: linear-gradient(90deg, #ff6b6b, #f06595);
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
     border-radius: 25px;
     transition: width 1s ease;
+    text-align: center;
+    color: white;
+    line-height: 25px;
+    font-weight: bold;
+}
+
+/* Additional text styling in containers */
+.profile-container p,
+.readiness-container p,
+.achievements-container p {
+    color: #34495e;
 }
 
 /* Achievements list */
@@ -82,4 +129,16 @@ body.profile-page-bg {
     text-align: left;
     margin: 8px 0;
     font-size: 16px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .top-row {
+        flex-direction: column;
+    }
+    #edit-profile-btn {
+        bottom: 15px;
+        left: 15px;
+        padding: 10px 20px;
+    }
 }
